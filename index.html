@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USA JobConnect | Find Jobs in America</title>
+
+  <!-- MANUAL CSS CONNECTION -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- MANUAL JAVASCRIPT CONNECTION -->
+  <script src="./script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="#">USA<span>JobConnect</span></a>
+      <nav>
+        <a href="#jobs">Find Jobs</a>
+        <a href="#categories">Categories</a>
+        <a href="#employers">Employers</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="nav-apply" href="#jobs">Explore Jobs</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</span>
+        <h1>Find Employment Opportunities in the <span>United States</span></h1>
+        <p>Explore opportunities with US employers in manufacturing, driving, warehousing, construction, sales and hospitality.</p>
+        <a class="button button-primary" href="#jobs">Explore Jobs</a>
+        <p class="hero-note">For international job seekers. Sponsorship must be verified for each vacancy.</p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-icon">🇺🇸</div>
+        <h2>Your American Career Journey</h2>
+        <p>Discover employers, explore job opportunities and submit your application.</p>
+        <div class="hero-numbers">
+          <div><strong>10</strong><span>Featured employers</span></div>
+          <div><strong>6+</strong><span>Job categories</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-area">
+    <div class="container search-box">
+      <input id="jobSearch" type="search" placeholder="Search job title, employer or category">
+      <button id="searchButton" class="button button-primary">Search Jobs</button>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE CAREERS</span>
+        <h2>Browse Job Categories</h2>
+        <p>Choose an industry to explore opportunities.</p>
+      </div>
+
+      <div class="category-grid">
+        <button class="category-card" data-category="Factory"><span>🏭</span><strong>Factory & Manufacturing</strong></button>
+        <button class="category-card" data-category="Warehouse"><span>📦</span><strong>Warehouse</strong></button>
+        <button class="category-card" data-category="Truck"><span>🚚</span><strong>Truck Driving</strong></button>
+        <button class="category-card" data-category="Sales"><span>💼</span><strong>Sales & Management</strong></button>
+        <button class="category-card" data-category="Construction"><span>🏗️</span><strong>Construction</strong></button>
+        <button class="category-card" data-category="Hospitality"><span>🏨</span><strong>Hospitality</strong></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jobs-section" id="jobs">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE OPPORTUNITIES</span>
+        <h2>Featured Job Listings</h2>
+        <p>Every listing identifies its employer and sponsorship verification status.</p>
+      </div>
+
+      <div class="job-grid" id="jobListings"></div>
+      <p class="no-jobs" id="noJobs" hidden>No matching jobs found. Try another search.</p>
+    </div>
+  </section>
+
+  <section class="section" id="employers">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">EMPLOYER DIRECTORY</span>
+        <h2>Featured US Employers</h2>
+        <p>Explore companies across different industries.</p>
+      </div>
+      <div class="employer-grid" id="employerListings"></div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="container about-content">
+      <span class="eyebrow">ABOUT USA JOBCONNECT</span>
+      <h2>Connecting International Job Seekers With US Opportunities</h2>
+      <p>Our goal is to help people outside the United States discover employers and explore employment opportunities.</p>
+      <p>USA JobConnect is an independent job directory. We do not guarantee employment, visa approval or sponsorship. Always verify vacancies directly with employers and check official immigration requirements.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <a class="logo" href="#">USA<span>JobConnect</span></a>
+      <p>Discover opportunities. Connect with employers. Take your next step.</p>
+      <p class="copyright">© 2026 USA JobConnect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- APPLICATION FORM -->
+  <div class="modal" id="applicationModal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="close-modal" id="closeModal" type="button">&times;</button>
+
+      <span class="eyebrow">JOB APPLICATION</span>
+      <h2>Apply for This Job</h2>
+      <p id="selectedJobText" class="selected-job-text"></p>
+
+      <form id="applicationForm">
+        <input type="hidden" id="selectedJob" name="selectedJob">
+        <input type="hidden" id="selectedEmployer" name="selectedEmployer">
+
+        <label for="applicantName">Full Name</label>
+        <input id="applicantName" name="name" type="text" required>
+
+        <label for="applicantEmail">Email Address</label>
+        <input id="applicantEmail" name="email" type="email" required>
+
+        <label for="applicantPhone">Phone / WhatsApp Number</label>
+        <input id="applicantPhone" name="phone" type="tel" required>
+
+        
+<label for="country">Country of Residence</label>
+<select id="country" name="country" required>
+  <option value="">Select your country</option>
+  <option>Afghanistan</option>
+  <option>Albania</option>
+  <option>Algeria</option>
+  <option>Andorra</option>
+  <option>Angola</option>
+  <option>Antigua and Barbuda</option>
+  <option>Argentina</option>
+  <option>Armenia</option>
+  <option>Australia</option>
+  <option>Austria</option>
+  <option>Azerbaijan</option>
+  <option>Bahamas</option>
+  <option>Bahrain</option>
+  <option>Bangladesh</option>
+  <option>Barbados</option>
+  <option>Belarus</option>
+  <option>Belgium</option>
+  <option>Belize</option>
+  <option>Benin</option>
+  <option>Bhutan</option>
+  <option>Bolivia</option>
+  <option>Bosnia and Herzegovina</option>
+  <option>Botswana</option>
+  <option>Brazil</option>
+  <option>Brunei</option>
+  <option>Bulgaria</option>
+  <option>Burkina Faso</option>
+  <option>Burundi</option>
+  <option>Cabo Verde</option>
+  <option>Cambodia</option>
+  <option>Cameroon</option>
+  <option>Canada</option>
+  <option>Central African Republic</option>
+  <option>Chad</option>
+  <option>Chile</option>
+  <option>China</option>
+  <option>Colombia</option>
+  <option>Comoros</option>
+  <option>Congo</option>
+  <option>Costa Rica</option>
+  <option>Croatia</option>
+  <option>Cuba</option>
+  <option>Cyprus</option>
+  <option>Czechia</option>
+  <option>Democratic Republic of the Congo</option>
+  <option>Denmark</option>
+  <option>Djibouti</option>
+  <option>Dominica</option>
+  <option>Dominican Republic</option>
+  <option>East Timor</option>
+  <option>Ecuador</option>
+  <option>Egypt</option>
+  <option>El Salvador</option>
+  <option>Equatorial Guinea</option>
+  <option>Eritrea</option>
+  <option>Estonia</option>
+  <option>Eswatini</option>
+  <option>Ethiopia</option>
+  <option>Fiji</option>
+  <option>Finland</option>
+  <option>France</option>
+  <option>Gabon</option>
+  <option>Gambia</option>
+  <option>Georgia</option>
+  <option>Germany</option>
+  <option>Ghana</option>
+  <option>Greece</option>
+  <option>Grenada</option>
+  <option>Guatemala</option>
+  <option>Guinea</option>
+  <option>Guinea-Bissau</option>
+  <option>Guyana</option>
+  <option>Haiti</option>
+  <option>Honduras</option>
+  <option>Hungary</option>
+  <option>Iceland</option>
+  <option>India</option>
+  <option>Indonesia</option>
+  <option>Iran</option>
+  <option>Iraq</option>
+  <option>Ireland</option>
+  <option>Israel</option>
+  <option>Italy</option>
+  <option>Ivory Coast</option>
+  <option>Jamaica</option>
+  <option>Japan</option>
+  <option>Jordan</option>
+  <option>Kazakhstan</option>
+  <option>Kenya</option>
+  <option>Kiribati</option>
+  <option>Kuwait</option>
+  <option>Kyrgyzstan</option>
+  <option>Laos</option>
+  <option>Latvia</option>
+  <option>Lebanon</option>
+  <option>Lesotho</option>
+  <option>Liberia</option>
+  <option>Libya</option>
+  <option>Liechtenstein</option>
+  <option>Lithuania</option>
+  <option>Luxembourg</option>
+  <option>Madagascar</option>
+  <option>Malawi</option>
+  <option>Malaysia</option>
+  <option>Maldives</option>
+  <option>Mali</option>
+  <option>Malta</option>
+  <option>Marshall Islands</option>
+  <option>Mauritania</option>
+  <option>Mauritius</option>
+  <option>Mexico</option>
+  <option>Micronesia</option>
+  <option>Moldova</option>
+  <option>Monaco</option>
+  <option>Mongolia</option>
+  <option>Montenegro</option>
+  <option>Morocco</option>
+  <option>Mozambique</option>
+  <option>Myanmar</option>
+  <option>Namibia</option>
+  <option>Nauru</option>
+  <option>Nepal</option>
+  <option>Netherlands</option>
+  <option>New Zealand</option>
+  <option>Nicaragua</option>
+  <option>Niger</option>
+  <option>Nigeria</option>
+  <option>North Korea</option>
+  <option>North Macedonia</option>
+  <option>Norway</option>
+  <option>Oman</option>
+  <option>Pakistan</option>
+  <option>Palau</option>
+  <option>Palestine</option>
+  <option>Panama</option>
+  <option>Papua New Guinea</option>
+  <option>Paraguay</option>
+  <option>Peru</option>
+  <option>Philippines</option>
+  <option>Poland</option>
+  <option>Portugal</option>
+  <option>Qatar</option>
+  <option>Romania</option>
+  <option>Russia</option>
+  <option>Rwanda</option>
+  <option>Saint Kitts and Nevis</option>
+  <option>Saint Lucia</option>
+  <option>Saint Vincent and the Grenadines</option>
+  <option>Samoa</option>
+  <option>San Marino</option>
+  <option>Sao Tome and Principe</option>
+  <option>Saudi Arabia</option>
+  <option>Senegal</option>
+  <option>Serbia</option>
+  <option>Seychelles</option>
+  <option>Sierra Leone</option>
+  <option>Singapore</option>
+  <option>Slovakia</option>
+  <option>Slovenia</option>
+  <option>Solomon Islands</option>
+  <option>Somalia</option>
+  <option>South Africa</option>
+  <option>South Korea</option>
+  <option>South Sudan</option>
+  <option>Spain</option>
+  <option>Sri Lanka</option>
+  <option>Sudan</option>
+  <option>Suriname</option>
+  <option>Sweden</option>
+  <option>Switzerland</option>
+  <option>Syria</option>
+  <option>Taiwan</option>
+  <option>Tajikistan</option>
+  <option>Tanzania</option>
+  <option>Thailand</option>
+  <option>Togo</option>
+  <option>Tonga</option>
+  <option>Trinidad and Tobago</option>
+  <option>Tunisia</option>
+  <option>Turkey</option>
+  <option>Turkmenistan</option>
+  <option>Tuvalu</option>
+  <option>Uganda</option>
+  <option>Ukraine</option>
+  <option>United Arab Emirates</option>
+  <option>United Kingdom</option>
+  <option>United States</option>
+  <option>Uruguay</option>
+  <option>Uzbekistan</option>
+  <option>Vanuatu</option>
+  <option>Vatican City</option>
+  <option>Venezuela</option>
+  <option>Vietnam</option>
+  <option>Yemen</option>
+  <option>Zambia</option>
+  <option>Zimbabwe</option>
+</select>
+
+
+        <label for="applicantExperience">Work Experience</label>
+        <textarea id="applicantExperience" name="experience" rows="4" placeholder="Describe your work experience"></textarea>
+
+        <label class="consent">
+          <input type="checkbox" id="applicationConsent" required>
+          <span>I understand that applying does not guarantee employment or visa sponsorship.</span>
+        </label>
+
+        <button type="submit" class="button button-primary submit-button">Continue Application</button>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
